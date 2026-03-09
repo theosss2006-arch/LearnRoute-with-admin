@@ -1,0 +1,194 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Career Dashboard - LearnRoute</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body class="dashboard-page">
+    <div class="dashboard-container">
+        <nav class="dashboard-nav">
+            <a href="index.html" class="logo-link">
+                <h1>LearnRoute</h1>
+            </a>
+            <div class="nav-info">
+                <span class="student-name-nav" id="studentNameNav">Student</span>
+                <button class="btn-icon" id="logoutBtn" title="Logout">Log out</button>
+            </div>
+        </nav>
+
+        <div class="dashboard-wrapper">
+            <section class="welcome-section">
+                <div class="welcome-content">
+                    <h2>Welcome back, <span id="studentName">Student</span>!</h2>
+                    <p class="welcome-subtitle">Your personalized career learning path</p>
+                </div>
+            </section>
+
+            <section class="career-result-section">
+                <div class="career-result-card">
+                    <div class="result-header">
+                        <span class="result-icon">Goal</span>
+                        <h3>Your Selected Career Path</h3>
+                    </div>
+
+                    <div class="selected-career-display">
+                        <h2 class="career-name" id="careerName">Loading...</h2>
+                        <p class="career-category" id="careerCategory"></p>
+                    </div>
+
+                    <div class="career-badge-group">
+                        <span class="badge" id="careerTypeBadge"></span>
+                        <span class="badge info" id="careerSalaryBadge"></span>
+                    </div>
+
+                    <div class="career-description">
+                        <p id="careerDescription">Loading career details...</p>
+                    </div>
+
+                    <div class="career-quick-info">
+                        <div class="quick-info-item">
+                            <span class="quick-label">Entry Path</span>
+                            <span class="quick-value" id="careerEntryPath">-</span>
+                        </div>
+                        <div class="quick-info-item">
+                            <span class="quick-label">Preparation</span>
+                            <span class="quick-value" id="careerPrepTime">-</span>
+                        </div>
+                        <div class="quick-info-item">
+                            <span class="quick-label">Job Security</span>
+                            <span class="quick-value" id="careerSecurity">-</span>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <section class="motivation-section">
+                <div class="motivation-card">
+                    <span class="motivation-icon">Note</span>
+                    <div class="motivation-content">
+                        <h4>Great Choice!</h4>
+                        <p id="motivationMessage">Embark on this exciting journey...</p>
+                    </div>
+                </div>
+            </section>
+
+            <section class="dashboard-section student-notices-section">
+                <div class="section-header">
+                    <h3>Career Notices</h3>
+                    <p class="section-subtitle">Latest guidance and updates from the admin team</p>
+                </div>
+                <div id="studentNoticesContainer" class="student-notices-list"></div>
+            </section>
+
+            <section class="skills-section dashboard-section">
+                <div class="section-header">
+                    <h3>Key Skills You'll Master</h3>
+                    <p class="section-subtitle">Focus on developing these abilities</p>
+                </div>
+                <div class="skills-container" id="skillsContainer"></div>
+            </section>
+
+            <section class="colleges-section dashboard-section">
+                <div class="section-header">
+                    <h3>Top Colleges in South India for Your Career</h3>
+                    <p class="section-subtitle">Strong placements - High packages - Best reputation</p>
+                </div>
+
+                <div class="colleges-filter-info">
+                    <p class="filter-note">
+                        Showing top South Indian colleges specializing in <strong id="collegeCareerFilter">your selected field</strong>
+                    </p>
+                </div>
+
+                <div class="colleges-container" id="collegesContainer">
+                    <div class="loading-state">
+                        <p>Loading colleges...</p>
+                    </div>
+                </div>
+            </section>
+
+            <section class="alternative-section dashboard-section hidden" id="alternativeSection">
+                <div class="section-header">
+                    <h3>Related Career Paths</h3>
+                    <p class="section-subtitle">You can also explore these complementary options</p>
+                </div>
+                <div class="alternative-careers-list" id="alternativeCareersContainer"></div>
+            </section>
+
+            <section class="resources-section dashboard-section">
+                <div class="section-header">
+                    <h3>Learning Resources & Roadmap</h3>
+                    <p class="section-subtitle">Your step-by-step path to success</p>
+                </div>
+
+                <div class="learningpath-container" id="learningpathContainer">
+                    <div class="learning-phase">
+                        <h4>Phase 1: Foundation</h4>
+                        <p class="phase-desc" id="phase1Desc">Building core concepts...</p>
+                    </div>
+                    <div class="learning-phase">
+                        <h4>Phase 2: Specialization</h4>
+                        <p class="phase-desc" id="phase2Desc">Developing expertise...</p>
+                    </div>
+                    <div class="learning-phase">
+                        <h4>Phase 3: Mastery</h4>
+                        <p class="phase-desc" id="phase3Desc">Achieving excellence...</p>
+                    </div>
+                </div>
+            </section>
+
+            <section class="nextsteps-section dashboard-section">
+                <div class="section-header">
+                    <h3>Your Next Steps</h3>
+                    <p class="section-subtitle">What to do now</p>
+                </div>
+
+                <div class="nextsteps-grid">
+                    <div class="nextstep-card">
+                        <span class="nextstep-number">1</span>
+                        <h4>Research Top Colleges</h4>
+                        <p>Explore the recommended colleges above and check their admission requirements.</p>
+                    </div>
+                    <div class="nextstep-card">
+                        <span class="nextstep-number">2</span>
+                        <h4>Start Learning</h4>
+                        <p>Begin with foundational courses to prepare for entrance exams or technical skills.</p>
+                    </div>
+                    <div class="nextstep-card">
+                        <span class="nextstep-number">3</span>
+                        <h4>Build Your Profile</h4>
+                        <p>Develop projects, certifications, and experiences relevant to your chosen career.</p>
+                    </div>
+                    <div class="nextstep-card">
+                        <span class="nextstep-number">4</span>
+                        <h4>Track Progress</h4>
+                        <p>Monitor your development and adjust strategies as needed throughout your journey.</p>
+                    </div>
+                </div>
+            </section>
+
+            <section class="dashboard-actions">
+                <button class="btn btn-primary" id="startLearningBtn">Start Learning Journey</button>
+                <button class="btn btn-secondary" id="downloadRoadmapBtn">Download Roadmap</button>
+                <button class="btn btn-outline" id="changeCareerBtn">Change Career Choice</button>
+            </section>
+        </div>
+
+        <footer class="dashboard-footer">
+            <p>Your career success journey starts here with LearnRoute</p>
+            <p class="footer-secondary">&copy; 2026 LearnRoute - Guiding Futures</p>
+        </footer>
+    </div>
+
+    <div class="loading-overlay hidden" id="loadingOverlay">
+        <div class="loading-content">
+            <div class="spinner"></div>
+            <p>Loading your dashboard...</p>
+        </div>
+    </div>
+
+    <script src="career-dashboard.js"></script>
+</body>
+</html>

@@ -1,0 +1,18 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin - LearnRoute</title>
+    <script src="./admin-common.js"></script>
+</head>
+<body>
+    <script>
+        if (window.AdminCommon && window.AdminCommon.isAdminAuthenticated()) {
+            window.location.href = './dashboard/index.html';
+        } else {
+            window.location.href = './login/index.html';
+        }
+    </script>
+</body>
+</html>

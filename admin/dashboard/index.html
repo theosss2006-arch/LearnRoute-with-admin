@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin Dashboard - LearnRoute</title>
+    <link rel="stylesheet" href="../admin.css">
+</head>
+<body class="admin-page">
+    <div class="admin-layout">
+        <aside id="adminSidebar" class="admin-sidebar"></aside>
+
+        <main class="admin-content">
+            <header class="admin-header">
+                <div>
+                    <h1>Dashboard</h1>
+                    <p class="admin-subtitle">Monitor student registrations and notice publishing activity.</p>
+                </div>
+            </header>
+
+            <section class="stats-grid">
+                <article class="admin-card">
+                    <p class="stat-title">Total Registered Students</p>
+                    <p class="stat-value" id="totalStudents">0</p>
+                </article>
+                <article class="admin-card">
+                    <p class="stat-title">Latest Registered Students</p>
+                    <p class="stat-value" id="latestStudentsCount">0</p>
+                </article>
+                <article class="admin-card">
+                    <p class="stat-title">Total Notices Posted</p>
+                    <p class="stat-value" id="totalNotices">0</p>
+                </article>
+            </section>
+
+            <section class="admin-card">
+                <h2 class="admin-section-title">Quick Navigation</h2>
+                <div class="quick-links">
+                    <a class="admin-btn" href="../students/index.html">Go to Students</a>
+                    <a class="admin-btn admin-btn-secondary" href="../notices/index.html">Go to Notices</a>
+                </div>
+            </section>
+
+            <section class="admin-card">
+                <h2 class="admin-section-title">Latest Registered Students</h2>
+                <div class="table-wrapper">
+                    <table class="admin-table">
+                        <thead>
+                            <tr>
+                                <th>Name</th>
+                                <th>Email</th>
+                                <th>Career Path</th>
+                                <th>Registration Date</th>
+                                <th>Level</th>
+                            </tr>
+                        </thead>
+                        <tbody id="latestStudentsTableBody"></tbody>
+                    </table>
+                </div>
+            </section>
+        </main>
+    </div>
+
+    <script src="../admin-common.js"></script>
+    <script src="./dashboard.js"></script>
+</body>
+</html>

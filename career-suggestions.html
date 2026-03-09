@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Career Suggestions - LearnRoute</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body class="career-suggestions-page">
+    <div class="suggestions-container">
+        
+        <!-- Header Navigation -->
+        <nav class="suggestions-nav">
+            <a href="index.html" class="logo-link">
+                <h1>LearnRoute</h1>
+            </a>
+            <p class="nav-subtitle">Your Personalized Career Path</p>
+        </nav>
+
+        <!-- Main Content -->
+        <div class="suggestions-wrapper">
+            
+            <!-- Personalized Header Section -->
+            <section class="personalized-header">
+                <div class="header-greeting">
+                    <h2>🎯 Hello, <span id="studentName">Student</span>!</h2>
+                    <p class="greeting-message">Based on your responses, here are your best career matches tailored just for you.</p>
+                </div>
+                <div class="header-emoji">✨</div>
+            </section>
+
+            <!-- Career Match Summary Bar -->
+            <section class="match-summary-bar">
+                <div class="summary-card">
+                    <div class="summary-item">
+                        <span class="summary-icon">🔍</span>
+                        <div class="summary-text">
+                            <p class="summary-label">Careers Analyzed</p>
+                            <p class="summary-value" id="careersAnalyzed">50+</p>
+                        </div>
+                    </div>
+                    <div class="summary-divider"></div>
+                    <div class="summary-item">
+                        <span class="summary-icon">⭐</span>
+                        <div class="summary-text">
+                            <p class="summary-label">Top Match Score</p>
+                            <p class="summary-value" id="topMatchScore">92%</p>
+                        </div>
+                    </div>
+                    <div class="summary-divider"></div>
+                    <div class="summary-item">
+                        <span class="summary-icon">✅</span>
+                        <div class="summary-text">
+                            <p class="summary-label">Status</p>
+                            <p class="summary-value personalized-badge">Personalized</p>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Ranked Career Suggestions -->
+            <section class="ranked-careers-section">
+                <div class="section-header">
+                    <h3>🏆 Your Top Career Matches</h3>
+                    <p class="section-subtitle">Ranked by compatibility with your profile</p>
+                </div>
+
+                <!-- Career Suggestion Cards Container -->
+                <div class="ranked-careers-container" id="rankedCareersContainer">
+                    <!-- Cards will be dynamically populated by JavaScript -->
+                </div>
+            </section>
+
+            <!-- Alternative Careers Section -->
+            <section class="alternative-careers-section hidden" id="alternativeCareersSection">
+                <div class="section-header">
+                    <h3>🔍 More Options to Explore</h3>
+                    <p class="section-subtitle">Additional careers that might interest you</p>
+                </div>
+
+                <div class="alternative-careers-container" id="alternativeCareersContainer">
+                    <!-- Alternative career cards will be populated here -->
+                </div>
+            </section>
+
+            <!-- Info Box -->
+            <section class="info-box">
+                <div class="info-content">
+                    <span class="info-icon">💡</span>
+                    <div class="info-text">
+                        <p><strong>Not sure about your choice?</strong> You can explore other options or retake the questionnaire anytime from your dashboard.</p>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Action Buttons Section -->
+            <section class="suggestions-actions">
+                <button class="btn btn-outline btn-large" id="retakeQuestionnaire">
+                    ↻ Retake Questionnaire
+                </button>
+            </section>
+
+        </div>
+
+        <!-- Loading Overlay -->
+        <div class="loading-overlay hidden" id="loadingOverlay">
+            <div class="loading-content">
+                <div class="spinner"></div>
+                <p>Analyzing your profile...</p>
+                <p class="loading-subtitle">Generating personalized recommendations</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- Career Detail Modal (Optional - for expanded view) -->
+    <div class="modal hidden" id="careerModal">
+        <div class="modal-content">
+            <button class="modal-close" id="modalClose">&times;</button>
+            <div id="modalBody">
+                <!-- Career details will be populated here -->
+            </div>
+        </div>
+    </div>
+
+    <script src="career-suggestions.js"></script>
+</body>
+</html>

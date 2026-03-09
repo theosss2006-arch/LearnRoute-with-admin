@@ -1,0 +1,544 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Intro Evaluation Page - LearnRoute</title>
+    <link rel="stylesheet" href="styles.css">
+    <style>
+        /* Learning Page Specific Styles */
+        .learning-container {
+            max-width: 1000px;
+            margin: 0 auto;
+            padding: 2rem;
+        }
+
+        .learning-header {
+            background-color: #1e40af;
+            color: white;
+            padding: 3rem 2rem;
+            border-radius: 8px;
+            margin-bottom: 2rem;
+            text-align: center;
+        }
+
+        .learning-header h1 {
+            margin: 0;
+            font-size: 2rem;
+            margin-bottom: 0.5rem;
+            font-weight: 700;
+        }
+
+        .learning-header p {
+            margin: 0.25rem 0;
+            font-size: 1rem;
+            opacity: 0.95;
+        }
+
+        .section-card {
+            background: white;
+            border-radius: 8px;
+            padding: 2rem;
+            margin-bottom: 2rem;
+            box-shadow: 0 1px 3px 0 rgba(0, 0, 0, 0.1), 0 1px 2px 0 rgba(0, 0, 0, 0.06);
+            border: 1px solid #e2e8f0;
+            border-left: 4px solid #3b82f6;
+        }
+
+        .section-card h2 {
+            color: #1e293b;
+            margin-top: 0;
+            margin-bottom: 1rem;
+            font-size: 1.8em;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .skills-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 1rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .skill-item {
+            background-color: #3b82f6;
+            color: white;
+            padding: 1rem;
+            border-radius: 6px;
+            text-align: center;
+            font-weight: 500;
+            transition: background-color 0.2s ease;
+        }
+
+        .skill-item:hover {
+            background-color: #2563eb;
+        }
+
+        .roadmap-item {
+            display: flex;
+            gap: 1.25rem;
+            margin-bottom: 1.25rem;
+            padding-bottom: 1.25rem;
+            border-bottom: 1px solid #e2e8f0;
+        }
+
+        .roadmap-item:last-child {
+            border-bottom: none;
+        }
+
+        .roadmap-number {
+            display: flex;
+            align-items: flex-start;
+            justify-content: center;
+            width: 2.5rem;
+            height: 2.5rem;
+            background-color: #3b82f6;
+            color: white;
+            border-radius: 50%;
+            font-weight: bold;
+            flex-shrink: 0;
+            font-size: 1.1em;
+        }
+
+        .roadmap-content h3 {
+            margin: 0 0 0.5rem 0;
+            color: #1e293b;
+            font-size: 1.125rem;
+        }
+
+        .roadmap-content p {
+            margin: 0;
+            color: #64748b;
+            line-height: 1.6;
+        }
+
+        /* Test Section */
+        .test-section {
+            border-left-color: #f59e0b;
+        }
+
+        .question-card {
+            background: #f8fafc;
+            border: 1px solid #e2e8f0;
+            border-radius: 6px;
+            padding: 1.5rem;
+            margin-bottom: 1.5rem;
+            transition: all 0.2s ease;
+        }
+
+        .question-card:hover {
+            border-color: #3b82f6;
+            box-shadow: 0 1px 3px 0 rgba(0, 0, 0, 0.1);
+        }
+
+        .question-card.answered {
+            border-color: #10b981;
+            background: #f0fdf4;
+        }
+
+        .question-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 1rem;
+        }
+
+        .question-number {
+            background-color: #3b82f6;
+            color: white;
+            width: 2rem;
+            height: 32px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+            font-size: 0.9em;
+        }
+
+        .question-marks {
+            background: #fef3c7;
+            color: #92400e;
+            padding: 4px 12px;
+            border-radius: 20px;
+            font-size: 0.85em;
+            font-weight: 600;
+        }
+
+        .question-text {
+            font-size: 1.05em;
+            font-weight: 500;
+            color: #333;
+            margin-bottom: 15px;
+            margin-top: 10px;
+        }
+
+        .options-group {
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+
+        .option-label {
+            display: flex;
+            align-items: center;
+            padding: 12px 15px;
+            background: white;
+            border: 2px solid #e5e7eb;
+            border-radius: 6px;
+            cursor: pointer;
+            transition: all 0.2s ease;
+        }
+
+        .option-label:hover {
+            background: #f3f4f6;
+            border-color: #667eea;
+        }
+
+        .option-label input[type="radio"] {
+            margin-right: 12px;
+            cursor: pointer;
+            width: 18px;
+            height: 18px;
+        }
+
+        .option-label input[type="radio"]:checked {
+            accent-color: #667eea;
+        }
+
+        .option-label input[type="radio"]:checked ~ .option-text {
+            color: #667eea;
+            font-weight: 600;
+        }
+
+        .option-text {
+            flex: 1;
+            color: #333;
+        }
+
+        /* Test Controls */
+        .test-controls {
+            display: flex;
+            gap: 10px;
+            margin-top: 30px;
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+
+        .btn-submit {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            border: none;
+            padding: 12px 40px;
+            border-radius: 8px;
+            font-size: 1em;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            min-width: 200px;
+        }
+
+        .btn-submit:hover:not(:disabled) {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(102, 126, 234, 0.4);
+        }
+
+        .btn-submit:disabled {
+            opacity: 0.5;
+            cursor: not-allowed;
+        }
+
+        .btn-reset {
+            background: #e5e7eb;
+            color: #333;
+            border: none;
+            padding: 12px 40px;
+            border-radius: 8px;
+            font-size: 1em;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .btn-reset:hover {
+            background: #d1d5db;
+        }
+
+        /* Result Card */
+        .result-card {
+            background: white;
+            border-radius: 12px;
+            padding: 40px;
+            text-align: center;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.12);
+            border-left: none;
+        }
+
+        .result-card.hidden {
+            display: none;
+        }
+
+        .result-card.success {
+            border-top: 5px solid #10b981;
+        }
+
+        .result-card.partial {
+            border-top: 5px solid #f59e0b;
+        }
+
+        .result-card.needs-improvement {
+            border-top: 5px solid #ef4444;
+        }
+
+        .result-icon {
+            font-size: 3em;
+            margin-bottom: 15px;
+        }
+
+        .result-card h2 {
+            color: #333;
+            margin: 15px 0;
+            font-size: 2em;
+        }
+
+        .score-display {
+            font-size: 3em;
+            font-weight: bold;
+            color: #667eea;
+            margin: 20px 0;
+        }
+
+        .percentage-bar {
+            background: #e5e7eb;
+            border-radius: 10px;
+            height: 30px;
+            margin: 20px 0;
+            overflow: hidden;
+        }
+
+        .percentage-fill {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            height: 100%;
+            background: linear-gradient(90deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            font-weight: 600;
+            font-size: 14px;
+            transition: width 0.5s ease;
+        }
+
+        .result-message {
+            font-size: 1.2em;
+            color: #666;
+            margin: 20px 0;
+            line-height: 1.6;
+        }
+
+        .result-details {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 15px;
+            margin: 30px 0;
+        }
+
+        .weak-areas-box {
+            text-align: left;
+            background: #f8fafc;
+            border: 1px solid #e2e8f0;
+            border-radius: 8px;
+            padding: 14px 16px;
+            margin: 15px 0 5px 0;
+        }
+
+        .weak-areas-title {
+            margin: 0 0 8px 0;
+            font-weight: 600;
+            color: #1f2937;
+        }
+
+        .weak-areas-box ul {
+            margin: 0;
+            padding-left: 18px;
+            color: #374151;
+        }
+
+        .weak-areas-success {
+            margin: 0;
+            color: #065f46;
+            font-weight: 600;
+        }
+
+        .detail-box {
+            background: #f9fafb;
+            padding: 15px;
+            border-radius: 8px;
+            border: 1px solid #e5e7eb;
+        }
+
+        .detail-label {
+            font-size: 0.85em;
+            color: #666;
+            margin-bottom: 5px;
+        }
+
+        .detail-value {
+            font-size: 1.8em;
+            font-weight: bold;
+            color: #667eea;
+        }
+
+        .next-step-btn {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            border: none;
+            padding: 12px 30px;
+            border-radius: 8px;
+            font-size: 1em;
+            font-weight: 600;
+            cursor: pointer;
+            margin-top: 20px;
+            transition: all 0.3s ease;
+        }
+
+        .next-step-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(102, 126, 234, 0.4);
+        }
+
+        /* Progress Indicator */
+        .progress-info {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 20px;
+            padding: 10px;
+            background: #f3f4f6;
+            border-radius: 6px;
+        }
+
+        .answered-count {
+            font-weight: 600;
+            color: #667eea;
+        }
+
+        @media (max-width: 768px) {
+            .learning-header h1 {
+                font-size: 1.8em;
+            }
+
+            .result-details {
+                grid-template-columns: 1fr;
+            }
+
+            .skills-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .section-card {
+                padding: 20px;
+            }
+
+            .test-controls {
+                flex-direction: column;
+            }
+
+            .btn-submit, .btn-reset {
+                width: 100%;
+            }
+        }
+    </style>
+</head>
+<body class="learning-page">
+    <div class="learning-container">
+        <!-- Header -->
+        <div class="learning-header">
+            <h1>📝 Intro Evaluation for <span id="careerTitle">Career</span></h1>
+            <p id="careerDescription">Loading career information...</p>
+            <p style="color:#444; margin-top:8px; font-size:1em;">Answer the questions below to test your understanding of the selected field.</p>
+        </div>
+
+        <!-- Skills Section (hidden on evaluation page) -->
+        <div class="section-card skills-section" style="display:none;">
+            <h2>📚 Skills to Master</h2>
+            <div class="skills-grid" id="skillsGrid">
+                <p>Loading skills...</p>
+            </div>
+        </div>
+
+        <!-- Roadmap Section (hidden on evaluation page) -->
+        <div class="section-card roadmap-section" style="display:none;">
+            <h2>🗺️ Learning Roadmap</h2>
+            <div id="roadmapContainer">
+                <p>Loading roadmap...</p>
+            </div>
+        </div>
+
+        <!-- Evaluation Test Section -->
+        <div class="section-card test-section">
+            <h2 id="evaluationTitle">✅ Evaluation Test</h2>
+            <p id="evaluationSubtitle" style="color: #666; margin-bottom: 20px;">
+                Loading evaluation details...
+            </p>
+
+            <div class="progress-info">
+                <span>Questions Progress:</span>
+                <span class="answered-count"><span id="answeredCount">0</span> / <span id="totalQuestionsCount">0</span> answered</span>
+            </div>
+
+            <form id="testForm">
+                <div id="questionsContainer">
+                    <p>Loading test questions...</p>
+                </div>
+
+                <div class="test-controls">
+                    <button type="submit" class="btn-submit" id="submitBtn" disabled>
+                        🚀 Submit Test
+                    </button>
+                    <button type="reset" class="btn-reset" id="resetBtn">
+                        🔄 Reset Answers
+                    </button>
+                </div>
+            </form>
+        </div>
+
+        <!-- Result Card -->
+        <div class="result-card hidden" id="resultCard">
+            <div class="result-icon" id="resultIcon">✅</div>
+            <h2 id="resultTitle">Test Complete!</h2>
+            <div class="score-display" id="scoreDisplay">0/0</div>
+            <div class="percentage-bar">
+                <div class="percentage-fill" id="percentageFill" style="width: 0%">
+                    <span id="percentageText">0%</span>
+                </div>
+            </div>
+            <p class="result-message" id="resultMessage">
+                Loading result...
+            </p>
+            <div class="weak-areas-box" id="weakAreas"></div>
+            <div class="result-details">
+                <div class="detail-box">
+                    <div class="detail-label">Total Marks</div>
+                    <div class="detail-value" id="totalMarks">0</div>
+                </div>
+                <div class="detail-box">
+                    <div class="detail-label">Your Score</div>
+                    <div class="detail-value" id="yourScore">0</div>
+                </div>
+                <div class="detail-box">
+                    <div class="detail-label">Percentage</div>
+                    <div class="detail-value" id="percentageValue">0%</div>
+                </div>
+            </div>
+            <button class="next-step-btn" id="nextStepBtn" onclick="goToDashboard()">
+                → Go to Dashboard
+            </button>
+        </div>
+    </div>
+
+    <script src="learning-page.js"></script>
+</body>
+</html>
+

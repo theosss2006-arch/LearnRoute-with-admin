@@ -1,0 +1,319 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Career Guidance Questionnaire - LearnRoute</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body class="career-guidance-page">
+    <div class="container">
+        <div class="questionnaire-wrapper">
+            <!-- Header -->
+            <div class="questionnaire-header">
+                <h1>🎯 Career Guidance Questionnaire</h1>
+                <p class="subtitle">Discover your ideal career path based on your education, interests, and priorities</p>
+            </div>
+
+            <!-- Progress Indicator -->
+            <div class="progress-container">
+                <div class="progress-bar">
+                    <div class="progress-fill" id="progressFill"></div>
+                </div>
+                <p class="progress-text">Step <span id="currentStep">1</span> of <span id="totalSteps">7</span></p>
+            </div>
+
+            <!-- Questionnaire Form -->
+            <form id="careerQuestionnaireForm" class="questionnaire-form">
+                
+                <!-- Question 1: Current Studies -->
+                <div class="question-card" id="question1" data-question="1">
+                    <h3 class="question-title">1️⃣ What are you currently studying?</h3>
+                    <div class="options-group">
+                        <label class="option-label">
+                            <input type="radio" name="question1" value="higher-secondary" required>
+                            <span class="option-text">Higher Secondary (11th / 12th)</span>
+                        </label>
+                        <label class="option-label">
+                            <input type="radio" name="question1" value="diploma">
+                            <span class="option-text">Diploma</span>
+                        </label>
+                        <label class="option-label">
+                            <input type="radio" name="question1" value="undergraduate">
+                            <span class="option-text">Undergraduate (BA / BSc / BCom)</span>
+                        </label>
+                        <label class="option-label">
+                            <input type="radio" name="question1" value="engineering">
+                            <span class="option-text">Engineering</span>
+                        </label>
+                        <label class="option-label">
+                            <input type="radio" name="question1" value="postgraduate">
+                            <span class="option-text">Postgraduate</span>
+                        </label>
+                        <label class="option-label">
+                            <input type="radio" name="question1" value="other">
+                            <span class="option-text">Other</span>
+                        </label>
+                    </div>
+                </div>
+
+                <!-- Question 2: Stream/Domain -->
+                <div class="question-card hidden" id="question2" data-question="2">
+                    <h3 class="question-title">2️⃣ Which stream or domain are you from?</h3>
+                    <div class="options-group">
+                        <label class="option-label">
+                            <input type="radio" name="question2" value="cs-it" required>
+                            <span class="option-text">Computer Science / IT</span>
+                        </label>
+                        <label class="option-label">
+                            <input type="radio" name="question2" value="arts-humanities">
+                            <span class="option-text">Arts & Humanities</span>
+                        </label>
+                        <label class="option-label">
+                            <input type="radio" name="question2" value="commerce">
+                            <span class="option-text">Commerce & Management</span>
+                        </label>
+                        <label class="option-label">
+                            <input type="radio" name="question2" value="science">
+                            <span class="option-text">Science (Maths / Physics / Biology)</span>
+                        </label>
+                        <label class="option-label">
+                            <input type="radio" name="question2" value="engineering">
+                            <span class="option-text">Engineering</span>
+                        </label>
+                        <label class="option-label">
+                            <input type="radio" name="question2" value="medical">
+                            <span class="option-text">Medical / Paramedical</span>
+                        </label>
+                        <label class="option-label">
+                            <input type="radio" name="question2" value="law">
+                            <span class="option-text">Law / Legal Studies</span>
+                        </label>
+                        <label class="option-label">
+                            <input type="radio" name="question2" value="other">
+                            <span class="option-text">Other</span>
+                        </label>
+                    </div>
+                </div>
+
+                <!-- Question 3: Career Interest -->
+                <div class="question-card hidden" id="question3" data-question="3">
+                    <h3 class="question-title">3️⃣ What type of career interests you the most?</h3>
+                    <div class="options-group">
+                        <label class="option-label">
+                            <input type="radio" name="question3" value="government" required>
+                            <span class="option-text">Government Job & Competitive Exams</span>
+                        </label>
+                        <label class="option-label">
+                            <input type="radio" name="question3" value="private-sector">
+                            <span class="option-text">Private Sector Job</span>
+                        </label>
+                        <label class="option-label">
+                            <input type="radio" name="question3" value="startup">
+                            <span class="option-text">Startup / Entrepreneur</span>
+                        </label>
+                        <label class="option-label">
+                            <input type="radio" name="question3" value="teaching">
+                            <span class="option-text">Teaching / Research</span>
+                        </label>
+                        <label class="option-label">
+                            <input type="radio" name="question3" value="creative">
+                            <span class="option-text">Creative Field</span>
+                        </label>
+                        <label class="option-label">
+                            <input type="radio" name="question3" value="not-sure">
+                            <span class="option-text">Not Sure (Need Guidance)</span>
+                        </label>
+                    </div>
+                </div>
+
+                <!-- Question 4: Work Preference -->
+                <div class="question-card hidden" id="question4" data-question="4">
+                    <h3 class="question-title">4️⃣ How do you prefer to work?</h3>
+                    <div class="options-group">
+                        <label class="option-label">
+                            <input type="radio" name="question4" value="desk-job" required>
+                            <span class="option-text">Desk Job / Computer-Based</span>
+                        </label>
+                        <label class="option-label">
+                            <input type="radio" name="question4" value="field-work">
+                            <span class="option-text">Field Work</span>
+                        </label>
+                        <label class="option-label">
+                            <input type="radio" name="question4" value="helping-people">
+                            <span class="option-text">Helping People / Public Service</span>
+                        </label>
+                        <label class="option-label">
+                            <input type="radio" name="question4" value="research-analysis">
+                            <span class="option-text">Research & Analysis</span>
+                        </label>
+                        <label class="option-label">
+                            <input type="radio" name="question4" value="creative-flexible">
+                            <span class="option-text">Creative & Flexible Work</span>
+                        </label>
+                    </div>
+                </div>
+
+                <!-- Question 5: Priority -->
+                <div class="question-card hidden" id="question5" data-question="5">
+                    <h3 class="question-title">5️⃣ What is your main priority?</h3>
+                    <div class="options-group">
+                        <label class="option-label">
+                            <input type="radio" name="question5" value="security" required>
+                            <span class="option-text">Job Security</span>
+                        </label>
+                        <label class="option-label">
+                            <input type="radio" name="question5" value="salary">
+                            <span class="option-text">High Salary</span>
+                        </label>
+                        <label class="option-label">
+                            <input type="radio" name="question5" value="work-life-balance">
+                            <span class="option-text">Work-Life Balance</span>
+                        </label>
+                        <label class="option-label">
+                            <input type="radio" name="question5" value="social-service">
+                            <span class="option-text">Social Service</span>
+                        </label>
+                        <label class="option-label">
+                            <input type="radio" name="question5" value="passion">
+                            <span class="option-text">Passion & Interest</span>
+                        </label>
+                    </div>
+                </div>
+
+                <!-- Question 6: Competitive Exams -->
+                <div class="question-card hidden" id="question6" data-question="6">
+                    <h3 class="question-title">6️⃣ Are you willing to prepare for competitive exams?</h3>
+                    <div class="options-group">
+                        <label class="option-label">
+                            <input type="radio" name="question6" value="long-term" required>
+                            <span class="option-text">Yes, Long-Term Preparation</span>
+                        </label>
+                        <label class="option-label">
+                            <input type="radio" name="question6" value="short-term">
+                            <span class="option-text">Yes, Short-Term Preparation</span>
+                        </label>
+                        <label class="option-label">
+                            <input type="radio" name="question6" value="skill-based">
+                            <span class="option-text">No, I Prefer Skill-Based Careers</span>
+                        </label>
+                        <label class="option-label">
+                            <input type="radio" name="question6" value="not-sure">
+                            <span class="option-text">Not Sure</span>
+                        </label>
+                    </div>
+                </div>
+
+                <!-- Question 7: Skills -->
+                <div class="question-card hidden" id="question7" data-question="7">
+                    <h3 class="question-title">7️⃣ Which skills describe you best? (Select all that apply)</h3>
+                    <div class="options-group checkbox-group">
+                        <label class="option-label">
+                            <input type="checkbox" name="question7" value="logical-thinking">
+                            <span class="option-text">Logical Thinking</span>
+                        </label>
+                        <label class="option-label">
+                            <input type="checkbox" name="question7" value="communication">
+                            <span class="option-text">Communication Skills</span>
+                        </label>
+                        <label class="option-label">
+                            <input type="checkbox" name="question7" value="leadership">
+                            <span class="option-text">Leadership Qualities</span>
+                        </label>
+                        <label class="option-label">
+                            <input type="checkbox" name="question7" value="creativity">
+                            <span class="option-text">Creativity</span>
+                        </label>
+                        <label class="option-label">
+                            <input type="checkbox" name="question7" value="analytical">
+                            <span class="option-text">Analytical Skills</span>
+                        </label>
+                        <label class="option-label">
+                            <input type="checkbox" name="question7" value="discipline">
+                            <span class="option-text">Discipline & Consistency</span>
+                        </label>
+                    </div>
+                </div>
+
+                <!-- Navigation Buttons -->
+                <div class="button-group">
+                    <button type="button" class="btn btn-secondary" id="prevBtn" style="display:none;">
+                        ← Previous
+                    </button>
+                    <button type="button" class="btn btn-primary" id="nextBtn">
+                        Next →
+                    </button>
+                    <button type="button" class="btn btn-success hidden" id="submitBtn">
+                        View My Career Path
+                    </button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Results Section (will be shown instead of questionnaire) -->
+    <div class="results-section hidden" id="resultsSection">
+        <!-- Navigation Bar -->
+        <nav class="results-nav">
+            <a href="index.html" class="logo-link">
+                <h1>LearnRoute</h1>
+            </a>
+            <div class="nav-buttons">
+                <button class="btn btn-outline" id="retakeBtn">↻ Retake Questionnaire</button>
+            </div>
+        </nav>
+
+        <div class="results-container">
+            <!-- Greeting Section -->
+            <div class="results-header">
+                <h2>Welcome, <span id="studentNameDisplay">Student</span>! 👋</h2>
+                <div class="education-summary">
+                    <p><strong>Education Level:</strong> <span id="educationDisplay">-</span></p>
+                    <p><strong>Stream/Domain:</strong> <span id="streamDisplay">-</span></p>
+                </div>
+            </div>
+
+            <!-- Primary Career Suggestions -->
+            <section class="career-suggestions">
+                <h3 class="section-title">🎯 Top Career Paths for You</h3>
+                <div class="career-cards-container" id="primaryCareers">
+                    <!-- Cards will be populated by JavaScript -->
+                </div>
+            </section>
+
+            <!-- Alternative Options -->
+            <section class="alternative-careers">
+                <h3 class="section-title">🔍 Alternative Career Options</h3>
+                <p class="section-description">Explore other career paths that might match your interests and skills</p>
+                <div class="alternative-cards" id="alternativeCareers">
+                    <!-- Cards will be populated by JavaScript -->
+                </div>
+            </section>
+
+            <!-- Retake Questionnaire Button -->
+            <section class="action-buttons">
+                <button class="btn btn-outline btn-large" id="changePreferenceBtn">
+                    🔄 Change Career Preference
+                </button>
+            </section>
+        </div>
+
+        <!-- Footer -->
+        <footer class="career-footer">
+            <h4>LearnRoute</h4>
+            <p>Guiding you towards the right career path</p>
+        </footer>
+    </div>
+
+    <!-- Loading Screen -->
+    <div class="loading-overlay hidden" id="loadingOverlay">
+        <div class="loading-content">
+            <div class="spinner"></div>
+            <p>Analyzing your assessment...</p>
+            <p class="loading-subtitle">Generating personalized career recommendations</p>
+        </div>
+    </div>
+
+    <script src="career-guidance.js"></script>
+</body>
+</html>

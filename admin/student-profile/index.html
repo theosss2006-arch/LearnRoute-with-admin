@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Student Profile - Admin</title>
+    <link rel="stylesheet" href="../admin.css">
+</head>
+<body class="admin-page">
+    <div class="admin-layout">
+        <aside id="adminSidebar" class="admin-sidebar"></aside>
+
+        <main class="admin-content">
+            <header class="admin-header">
+                <div>
+                    <h1>Student Profile</h1>
+                    <p class="admin-subtitle">Detailed registration and learning information.</p>
+                </div>
+                <a class="admin-btn admin-btn-light" href="../students/index.html">Back to Students</a>
+            </header>
+
+            <section class="admin-card">
+                <div id="studentProfileContent" class="profile-grid"></div>
+            </section>
+        </main>
+    </div>
+
+    <script src="../admin-common.js"></script>
+    <script src="./student-profile.js"></script>
+</body>
+</html>

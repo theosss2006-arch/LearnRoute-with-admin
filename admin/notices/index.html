@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Notices - Admin</title>
+    <link rel="stylesheet" href="../admin.css">
+</head>
+<body class="admin-page">
+    <div class="admin-layout">
+        <aside id="adminSidebar" class="admin-sidebar"></aside>
+
+        <main class="admin-content">
+            <header class="admin-header">
+                <div>
+                    <h1>Notice Management</h1>
+                    <p class="admin-subtitle">Add, edit, and delete student career guidance notices.</p>
+                </div>
+            </header>
+
+            <section class="admin-card">
+                <h2 class="admin-section-title">Create or Edit Notice</h2>
+                <form id="noticeForm" class="admin-form-grid">
+                    <input type="hidden" id="noticeId">
+
+                    <div>
+                        <label class="form-label" for="noticeTitle">Title</label>
+                        <input class="admin-input" id="noticeTitle" type="text" required>
+                    </div>
+
+                    <div>
+                        <label class="form-label" for="noticeCareerSuggestion">Career Suggestion</label>
+                        <input class="admin-input" id="noticeCareerSuggestion" type="text" placeholder="e.g. Cybersecurity" required>
+                    </div>
+
+                    <div class="form-group-full">
+                        <label class="form-label" for="noticeDescription">Description</label>
+                        <textarea class="admin-textarea" id="noticeDescription" required></textarea>
+                    </div>
+
+                    <div>
+                        <label class="form-label" for="noticeTargetAudience">Target Audience</label>
+                        <select class="admin-select" id="noticeTargetAudience" required>
+                            <option value="all">All students</option>
+                            <option value="upsc">UPSC</option>
+                            <option value="software-developer">Software Developer</option>
+                            <option value="data-scientist">Data Scientist</option>
+                            <option value="cybersecurity">Cybersecurity</option>
+                            <option value="banking">Banking</option>
+                        </select>
+                    </div>
+
+                    <div>
+                        <label class="form-label" for="noticeDatePosted">Date Posted</label>
+                        <input class="admin-input" id="noticeDatePosted" type="date" required>
+                    </div>
+
+                    <div class="form-group-full table-actions">
+                        <button class="admin-btn" type="submit">Save Notice</button>
+                        <button id="noticeResetBtn" class="admin-btn admin-btn-light" type="button">Reset</button>
+                    </div>
+                </form>
+            </section>
+
+            <section class="admin-card">
+                <h2 class="admin-section-title">All Notices</h2>
+                <div class="table-wrapper">
+                    <table class="admin-table">
+                        <thead>
+                            <tr>
+                                <th>Title</th>
+                                <th>Description</th>
+                                <th>Career Suggestion</th>
+                                <th>Target Audience</th>
+                                <th>Date Posted</th>
+                                <th>Action</th>
+                            </tr>
+                        </thead>
+                        <tbody id="noticesTableBody"></tbody>
+                    </table>
+                </div>
+            </section>
+        </main>
+    </div>
+
+    <script src="../admin-common.js"></script>
+    <script src="./notices.js"></script>
+</body>
+</html>

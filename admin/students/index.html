@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Students - Admin Panel</title>
+    <link rel="stylesheet" href="../admin.css">
+</head>
+<body class="admin-page">
+    <div class="admin-layout">
+        <aside id="adminSidebar" class="admin-sidebar"></aside>
+
+        <main class="admin-content">
+            <header class="admin-header">
+                <div>
+                    <h1>Student Registrations</h1>
+                    <p class="admin-subtitle">Search, sort, and view student profiles.</p>
+                </div>
+            </header>
+
+            <section class="admin-card">
+                <div class="admin-toolbar">
+                    <input id="studentSearchInput" class="admin-input" type="search" placeholder="Search by student name or email" style="max-width: 360px;">
+                    <div class="table-actions">
+                        <select id="studentSortSelect" class="admin-select" style="width: 180px;">
+                            <option value="newest">Sort: Newest first</option>
+                            <option value="oldest">Sort: Oldest first</option>
+                        </select>
+                        <button id="exportStudentsBtn" class="admin-btn admin-btn-light" type="button">Export CSV</button>
+                    </div>
+                </div>
+
+                <div class="table-wrapper">
+                    <table class="admin-table">
+                        <thead>
+                            <tr>
+                                <th>Student Name</th>
+                                <th>Email</th>
+                                <th>Phone Number</th>
+                                <th>Selected Career Path</th>
+                                <th>Registration Date</th>
+                                <th>Evaluation Score</th>
+                                <th>Level</th>
+                                <th>Action</th>
+                            </tr>
+                        </thead>
+                        <tbody id="studentsTableBody"></tbody>
+                    </table>
+                </div>
+            </section>
+        </main>
+    </div>
+
+    <script src="../admin-common.js"></script>
+    <script src="./students.js"></script>
+</body>
+</html>
